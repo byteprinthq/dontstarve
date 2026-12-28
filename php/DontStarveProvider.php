@@ -20,6 +20,7 @@ final class DontStarveProvider extends ExtensionProvider
 {
     public function boot(): void
     {
+        Named::orStop($this->id(), $this->extensionPath());
         $this->loadExtensionTranslations();
         // The sentences for the activity log of the panel, which only reads its own files.
         $loader = $this->app->make('translator')->getLoader();

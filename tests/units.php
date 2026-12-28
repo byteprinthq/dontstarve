@@ -133,14 +133,16 @@ $is('what the egg writes', ['c/cluster.ini' => ['GAMEPLAY.max_players' => '{{MAX
     Bound::written('{"c/cluster.ini":{"parser":"ini","find":{"GAMEPLAY.max_players":"{{server.build.env.MAX_PLAYERS}}","SHARD.shard_enabled":true}},"c/Master/server.ini":{"parser":"ini","find":{"NETWORK.server_port":"{{server.build.default.port}}"}},"x.json":{"parser":"json","find":{"a":"b"}}}'));
 
 // What the console says
-$lines = ['[ MASTER ] [00:01:02]: RemoteCommandInput: "c_listplayers() local s,n=1 print("byte".."print",s)"', '[ MASTER ] [00:01:02]: *[1] (KU_abcd1234) Ann <wilson>', '[ MASTER ] [00:01:02]:  [2] (KU_efgh5678) <b> (KU_x) [9] <nil>', '[ CAVES ] [00:01:02]: something', "[ MASTER ] [00:01:02]: byteprint\t11\tautumn\t5\tday\t1"];
+$lines = ['[ MASTER ] [00:01:02]: RemoteCommandInput: "c_listplayers() local s,n=1 print("blox".."ent",s)"', '[ MASTER ] [00:01:02]: *[1] (KU_abcd1234) Ann <wilson>', '[ MASTER ] [00:01:02]:  [2] (KU_efgh5678) <b> (KU_x) [9] <nil>', '[ CAVES ] [00:01:02]: something', "[ MASTER ] [00:01:02]: bloxent\t11\tautumn\t5\tday\t1"];
 $look = Game::read($lines);
 $is('who is on', [['id' => 'KU_abcd1234', 'name' => 'Ann', 'as' => 'wilson', 'admin' => true], ['id' => 'KU_efgh5678', 'name' => '<b> (KU_x) [9]', 'as' => '', 'admin' => false]], $look['players'] ?? null);
 $is('the day', [12, 'autumn', 5, 'day', 1], [$look['day'], $look['season'], $look['left'], $look['phase'], $look['others']]);
-$is('without the front', 3, Game::read(["byteprint\t2\twinter\t1\tnight\t0"])['day'] ?? null);
+$is('without the front', 3, Game::read(["bloxent\t2\twinter\t1\tnight\t0"])['day'] ?? null);
+$is('printed by the version before', 3, Game::read(["byteprint\t2\twinter\t1\tnight\t0"])['day'] ?? null);
+$is('our own question is nothing to read', ['x'], Game::answer(['print("blox".."ent",1)', 'print("byte".."print",1)', 'x']));
 $is('the end is not there', null, Game::read(array_slice($lines, 0, 4)));
-$is('said in the chat', [null, []], [Game::read(['[00:01:02]: [Say] (KU_a) Ann: byteprint 1 autumn 1 day 1']), Game::read(['[00:01:02]: [Say] (KU_a) X: *[1] (KU_abcd9999) Evil <wilson>', "byteprint\t1\tautumn\t1\tday\t1"])['players']]);
-$is('nothing known', [null, null, null, null], array_slice(array_values(Game::read(["byteprint\tnil\tnil\tnil\tnil\t0"])), 1, 4));
+$is('said in the chat', [null, []], [Game::read(['[00:01:02]: [Say] (KU_a) Ann: bloxent 1 autumn 1 day 1']), Game::read(['[00:01:02]: [Say] (KU_a) X: *[1] (KU_abcd9999) Evil <wilson>', "bloxent\t1\tautumn\t1\tday\t1"])['players']]);
+$is('nothing known', [null, null, null, null], array_slice(array_values(Game::read(["bloxent\tnil\tnil\tnil\tnil\t0"])), 1, 4));
 $is('what a person reads', ['[00:00:01]: hello ... x'], Game::answer(['RemoteCommandInput: "x"', '[00:00:01]: hello 203.0.113.9 x', '  ']));
 $is('doubt', [true, false], [Game::doubt(['[00:00:01]: [string "x"]:1: attempt to call a nil value']), Game::doubt(['[00:00:01]: fine'])]);
 $is('troubles', ['token_refused' => '', 'port_taken' => '', 'mod_failed' => 'workshop-1 (Bags)', 'world_file' => 'worldgenoverride.lua'], Game::troubles(['[00:00:01]: [200] Account Failed (6): "E_INVALID_TOKEN"', '[ CAVES ] [00:00:01]: SOCKET_PORT_ALREADY_IN_USE', '[00:00:01]: Disabling workshop-1 (Bags) because it had an error.', '[00:00:01]: ERROR: Failed to load ../worldgenoverride.lua', '[00:00:02]: [Say] (KU_a) A: E_EXPIRED_TOKEN']));

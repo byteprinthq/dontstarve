@@ -22,7 +22,7 @@ final readonly class Game
     private const int NAMES = 2_592_000;
 
     /** Who is on, and one line with the day, the season, the days it still lasts, the time of day and how many other worlds are connected. */
-    private const string QUESTION = 'c_listplayers() local s,n=TheWorld and TheWorld.state or {},0 for _ in pairs(ShardList or {}) do n=n+1 end print("byte".."print",s.cycles,s.season,s.remainingdaysinseason,s.phase,n)';
+    private const string QUESTION = 'c_listplayers() local s,n=TheWorld and TheWorld.state or {},0 for _ in pairs(ShardList or {}) do n=n+1 end print("blox".."ent",s.cycles,s.season,s.remainingdaysinseason,s.phase,n)';
 
     public function __construct(private Server $server, private Console $console) {}
 
@@ -87,7 +87,8 @@ final readonly class Game
             $bare = self::bare($line);
             if (preg_match('/^\s?(\*?)\s?\[\d{1,4}\] \(((?:KU|OU)_[\w-]{1,60})\) (.*) <([^<>]*)>\s*$/u', $bare, $part) === 1) {
                 $all[$part[2]] = ['id' => $part[2], 'name' => mb_substr(trim($part[3]), 0, 100), 'as' => preg_match('/^\w{1,40}$/D', $part[4]) === 1 && $part[4] !== 'nil' ? $part[4] : '', 'admin' => $part[1] === '*'];
-            } elseif (preg_match('/^byteprint\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s+(\d{1,4})\s*$/', $bare, $part) === 1) {
+            // The second name is what our question printed until 1.0.0: it may still stand in the console.
+            } elseif (preg_match('/^(?:bloxent|byteprint)\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s+(\d{1,4})\s*$/', $bare, $part) === 1) {
                 $day = preg_match('/^\d{1,7}$/D', $part[1]) === 1 ? (int) $part[1] + 1 : null;
 
                 return ['players' => array_values($all), 'day' => $day, 'season' => in_array($part[2], ['autumn', 'winter', 'spring', 'summer'], true) ? $part[2] : null, 'left' => preg_match('/^\d{1,5}$/D', $part[3]) === 1 ? (int) $part[3] : null,
@@ -106,7 +107,7 @@ final readonly class Game
      */
     public static function answer(array $lines): array
     {
-        $own = array_filter($lines, fn (string $line): bool => trim(self::bare($line)) !== '' && ! str_contains($line, 'RemoteCommandInput') && ! str_contains($line, '"byte".."print"'));
+        $own = array_filter($lines, fn (string $line): bool => trim(self::bare($line)) !== '' && ! str_contains($line, 'RemoteCommandInput') && ! str_contains($line, '"blox".."ent"') && ! str_contains($line, '"byte".."print"'));
 
         return array_slice(array_values(array_map(fn (string $line): string => mb_substr((string) preg_replace('/\b\d{1,3}(?:\.\d{1,3}){3}\b/', '...', $line), 0, 400), $own)), -20);
     }

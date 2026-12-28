@@ -123,7 +123,7 @@ for line in sys.stdin:
             out('%s[%d] (%s) %s <%s>' % ('*' if star else ' ', n + 1, id, name, figure))
         clock = read(ROOT + '/clock', '11 autumn 5 day').split()
         if clock != ['silent']:
-            print('\t'.join(['[00:00:09]: byteprint', *clock, '1' if os.path.exists(mark + 'Caves') and not os.path.exists(ROOT + '/lonely') else '0']), flush=True)
+            print('\t'.join(['[00:00:09]: bloxent', *clock, '1' if os.path.exists(mark + 'Caves') and not os.path.exists(ROOT + '/lonely') else '0']), flush=True)
     elif one and one[1] == 'c_announce':
         out('[Announcement] ' + plain(one[2]))
     elif one:
