@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "games": ["dst"],
+  "tab": "overview",
+  "closing": "stays",
+  "limits": {
+    "copies": { "type": "number", "min": 0, "max": 100, "default": 0, "unit": "", "none": 0 },
+    "mods": { "type": "switch", "default": true }
+  }
+}

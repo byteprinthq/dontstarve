@@ -1,0 +1,20 @@
+{
+  "id": "dontstarve",
+  "name": "Don't Starve Together",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "Everything a Don't Starve Together server needs in one place: the surface and the caves, every setting as a form, the Klei token, how the world is, players and bans, Workshop mods, copies of the world, going back in time, and planned restarts.",
+  "provider": "DontStarve\\DontStarveProvider",
+  "autoload": { "DontStarve\\": "php/" },
+  "requires": { "panel": "^2.0", "php": "^8.3", "sdk": "^2.0" },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "dstar",
+    "screens": [
+      { "id": "main", "area": "server", "path": "dontstarve", "permission": ["ext.dontstarve.view"], "nav": { "label": "Don't Starve Together", "icon": "tent-tree", "order": 50 }, "when": { "runtime": true } }
+    ]
+  }
+}

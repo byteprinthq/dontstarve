@@ -1,0 +1,516 @@
+/* Your classes start with dstar- so they never touch the panel's. The colours are the panel's, so every theme fits. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(dstar);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(dstar);
+@import '@pterodactyl/sdk/theme.css';
+
+/* The panel's quiet colour is hard to read on its cards. With a part of the text colour in it, it reaches 4.5 to 1 in dark and in light. */
+.dstar-page,
+.dstar-ask {
+    --dstar-quiet: color-mix(in oklab, var(--muted-foreground) 22%, var(--foreground));
+    --dstar-bad: color-mix(in oklab, var(--destructive) 20%, var(--foreground));
+}
+/* The panel's dialog runs from left to right and sets its text to the left, in Arabic too. */
+[role='dialog'][data-dontstarve='rtl'] {
+    direction: rtl;
+}
+/* The panel keeps room at the right of the title, where the title begins in Arabic. */
+[role='dialog'][data-dontstarve='rtl'] h2 {
+    padding-inline: 0 1rem;
+}
+[role='dialog'][data-dontstarve] h2,
+.dstar-ask {
+    text-align: start;
+}
+.light :is(.dstar-page, .dstar-ask) {
+    --dstar-bad: color-mix(in oklab, var(--destructive) 60%, var(--foreground));
+}
+.dstar-page :is(button, label, h2, h3, h4),
+[role='dialog'][data-dontstarve] :is(button, label, h2, h3, h4) {
+    letter-spacing: normal;
+    text-transform: none;
+}
+.dstar-page [role='alert']:has(> svg, > * > svg) {
+    background: none;
+}
+.dstar-page .dstar-text,
+[role='dialog'][data-dontstarve] .dstar-text {
+    border-color: var(--border);
+    background: none;
+    color: var(--foreground);
+}
+
+.dstar-page,
+.dstar-stack,
+.dstar-ask {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+}
+/* Cards of the panel keep their own box; what is in them gets room. */
+.dstar-stack > * > * {
+    min-width: 0;
+}
+.dstar-stack :is(.dstar-quiet, label) + :is(div, ul, ol, form, input, button, p) {
+    margin-top: 0.5rem;
+}
+.dstar-part {
+    animation: dstar-in 160ms ease-out;
+}
+@keyframes dstar-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+.dstar-tabs {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+}
+.dstar-tab {
+    position: relative;
+    flex: none;
+    min-height: 2.75rem;
+    color: var(--dstar-quiet);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 140ms ease-out, transform 140ms ease-out;
+}
+.dstar-tab::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--primary);
+    opacity: 0;
+    transform: scaleX(0.5);
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+}
+.dstar-tab:hover,
+.dstar-tab[aria-selected='true'] {
+    color: var(--foreground);
+}
+.dstar-tab[aria-selected='true']::after {
+    opacity: 1;
+    transform: none;
+}
+
+.dstar-quiet {
+    color: var(--dstar-quiet);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+.dstar-wrong {
+    color: var(--dstar-bad);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+.dstar-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.dstar-dot {
+    display: inline-block;
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-inline-end: 0.5rem;
+    border-radius: 50%;
+    background: var(--muted-foreground);
+}
+.dstar-dot-good {
+    background: var(--success, #3fa66a);
+}
+.dstar-dot-warn {
+    background: var(--warning, #c8912e);
+}
+.dstar-dot-bad {
+    background: var(--destructive);
+}
+.dstar-problem,
+.dstar-bar,
+.dstar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+.dstar-bar > :is(input, div):first-child,
+.dstar-bar > input {
+    flex: 1 1 14rem;
+    width: auto;
+    min-width: 0;
+}
+.dstar-grow {
+    flex: 1 1 10rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.dstar-grow > .dstar-tag {
+    margin-inline-start: 0.75rem;
+}
+.dstar-waiting {
+    display: flex;
+    justify-content: center;
+    padding-block: 2.5rem;
+}
+.dstar-tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.8125rem;
+    color: var(--dstar-quiet);
+}
+
+/* Small quiet buttons and the ones that are only a sign */
+.dstar-small,
+.dstar-picks button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    max-width: 100%;
+    padding-inline: 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    transition: border-color 140ms ease-out, transform 140ms ease-out, opacity 140ms ease-out;
+}
+.dstar-stack > .dstar-small {
+    align-self: start;
+}
+.dstar-small:hover:enabled,
+.dstar-picks button:hover:enabled {
+    border-color: var(--muted-foreground);
+}
+.dstar-small:active:enabled,
+.dstar-picks button:active:enabled {
+    transform: scale(0.97);
+}
+.dstar-small:disabled,
+.dstar-picks button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+.dstar-picks button[aria-pressed='true'] {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+.dstar-picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* Lists */
+.dstar-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-block: 0.375rem;
+    border-top: 1px solid var(--border);
+}
+.dstar-list li:first-child {
+    border-top: 0;
+}
+.dstar-list .dstar-dot {
+    margin: 0;
+}
+.dstar-list li > span:not([class]) {
+    flex: 1 1 12rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.dstar-scroll {
+    max-height: 45vh;
+    overflow-y: auto;
+}
+.dstar-list strong {
+    font-weight: 600;
+}
+.dstar-was {
+    font-size: 0.875rem;
+    color: var(--dstar-quiet);
+}
+.dstar-level {
+    min-width: 9rem;
+}
+
+/* The overview: four facts in a row, two on a phone */
+.dstar-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--card);
+    overflow: hidden;
+}
+.dstar-facts > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    min-width: 0;
+    padding: 1rem 1.25rem;
+    /* A line between neighbours, whatever the number of columns. */
+    box-shadow: -1px 0 0 var(--border), 0 -1px 0 var(--border);
+}
+.dstar-facts dt {
+    color: var(--dstar-quiet);
+    font-size: 0.875rem;
+}
+.dstar-facts dd {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* The sandbox form */
+.dstar-group {
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--card);
+}
+.dstar-group h3 button {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 3.25rem;
+    padding-inline: 1.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: start;
+    cursor: pointer;
+}
+.dstar-fields {
+    padding-inline: 1.25rem;
+    animation: dstar-in 160ms ease-out;
+}
+.dstar-field {
+    display: grid;
+    gap: 0.5rem 1.5rem;
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--border);
+}
+@media (min-width: 720px) {
+    .dstar-field {
+        grid-template-columns: minmax(0, 1fr) 15rem;
+        align-items: start;
+    }
+}
+.dstar-about {
+    min-width: 0;
+}
+.dstar-about label {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+}
+.dstar-control {
+    min-width: 0;
+}
+.dstar-control input {
+    width: 100%;
+}
+
+/* What is not saved yet stays in reach */
+.dstar-save {
+    position: sticky;
+    bottom: 0.75rem;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--primary);
+    border-radius: 0.75rem;
+    background: var(--card);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+}
+.dstar-save > span:first-child {
+    margin-inline-end: auto;
+}
+.dstar-answer {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.8125rem;
+}
+.dstar-answer {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-block: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dstar-page *,
+    .dstar-ask * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Every button can be hit with a finger */
+.dstar-page button,
+.dstar-ask button {
+    min-height: 2.5rem;
+}
+.dstar-moving progress {
+    display: block;
+    width: 100%;
+    height: 0.5rem;
+    margin-block: 0.5rem;
+    border: 0;
+    border-radius: 0.25rem;
+    overflow: hidden;
+    accent-color: var(--primary);
+}
+
+/* Lists of worlds, people, mods */
+.dstar-rows > li {
+    border-top: 1px solid var(--border);
+    padding-block: 0.75rem;
+}
+.dstar-rows > li:first-child {
+    border-top: 0;
+}
+.dstar-row > .dstar-dot {
+    margin: 0;
+}
+.dstar-title {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+.dstar-doing {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.dstar-line {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+.dstar-line > label {
+    font-weight: 500;
+}
+.dstar-line input:not([type='checkbox']) {
+    width: 100%;
+}
+.dstar-facts dd {
+    flex-wrap: wrap;
+    font-size: 1.25rem;
+    overflow-wrap: anywhere;
+}
+
+/* On small screens a theme may keep a bar of its own at the bottom of the window, Roost does. */
+@media (max-width: 1023px) {
+    .dstar-save {
+        bottom: calc(4.75rem + env(safe-area-inset-bottom));
+    }
+}
+
+/* What follows a row, a list or a field in a card keeps its distance. A dialog and a form in columns have a gap of their own. */
+.dstar-stack :is(.dstar-row, .dstar-rows, .dstar-facts, .dstar-bar, .dstar-line, .dstar-moving) + :not(.dstar-ask > *, .dstar-stack > *, .dstar-rows > *, .dstar-row > *, .dstar-grow > *) {
+    margin-top: 0.75rem;
+}
+.dstar-title > .dstar-tag {
+    margin-inline-start: 0.75rem;
+}
+.dstar-line > .dstar-quiet {
+    margin-top: 0;
+}
+.dstar-line > button {
+    align-self: flex-start;
+}
+.dstar-row .dstar-quiet.dstar-cap::first-letter {
+    text-transform: uppercase;
+}
+.dstar-quiet:empty {
+    display: none;
+}
+
+/* What is being done right now, above the tabs' content */
+.dstar-now {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--card);
+}
+.dstar-now > .dstar-dot {
+    margin: 0;
+}
+.dstar-pairs {
+    display: grid;
+    gap: 0.75rem 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+    margin-block: 0.5rem;
+}
+.dstar-pairs dt {
+    color: var(--dstar-quiet);
+    font-size: 0.875rem;
+}
+.dstar-pairs dd {
+    overflow-wrap: anywhere;
+}
+.dstar-small[aria-pressed='true'] {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+.dstar-time {
+    display: flex;
+    gap: 0.5rem;
+}
+.dstar-ask > button {
+    align-self: start;
+}
+
+.dstar-page button + .dstar-quiet {
+    margin-block-start: 0.75rem;
+}
+.dstar-small {
+    flex: none;
+    white-space: nowrap;
+}
+.dstar-page p + .dstar-ask {
+    margin-top: 0.75rem;
+}
+.dstar-part .dstar-line {
+    max-width: 32rem;
+}
+/* Two fields side by side begin at the same height. */
+.dstar-page .dstar-stack .dstar-pairs > .dstar-line,
+.dstar-ask .dstar-pairs > .dstar-line {
+    margin-top: 0;
+}
+.dstar-list .dstar-tag {
+    margin-inline-start: 0.5rem;
+}
+/* Room for the ring around a button that has the focus. */
+.dstar-list.dstar-scroll {
+    margin-inline: -0.25rem;
+    padding-inline: 0.25rem;
+}
